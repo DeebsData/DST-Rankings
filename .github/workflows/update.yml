@@ -1,0 +1,36 @@
+name: Update rankings
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 14 * * 0,3,6"   # Sun, Wed, Sat at 9am Eastern (10am in summer)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install pandas numpy scikit-learn
+      - run: python dst_model.py
+      - run: python build_site.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
