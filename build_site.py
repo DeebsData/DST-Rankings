@@ -67,7 +67,7 @@ page = f"""<!doctype html>
 {CSS}
 </head><body><main>
 <h1>Week {week} defense rankings</h1>
-<p>Projected D/ST points, ESPN scoring. Updated {now:%A, %B} {now.day}, {now.year}.
+<p>Projected D/ST points, based upon defensive trends, offensive trends, and vegas point projections. Updated {now:%A, %B} {now.day}, {now.year}.
 "Opp. pts" is how many points the betting line expects the opponent to score.</p>
 <label><input type="checkbox" id="hide">Hide taken defenses</label>
 <ol>
