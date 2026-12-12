@@ -164,7 +164,7 @@ def main(games, pbp):
         return
     ridge.fit(done[features], done.fpts)
     nxt["projection"] = ridge.predict(nxt[features]).round(1)
-       out = nxt[["team", "opp", "home", "implied_opp", "projection", "season", "week"]].sort_values(
+    out = nxt[["team", "opp", "home", "implied_opp", "projection", "season", "week"]].sort_values(
         "projection", ascending=False)
     print(f"\nProjections: {int(nxt.season.iloc[0])} week {int(nxt.week.iloc[0])}")
     print(out.to_string(index=False))
