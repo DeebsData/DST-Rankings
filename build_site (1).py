@@ -64,7 +64,7 @@ page = f"""<!doctype html>
 <title>Defense streaming board</title>
 {CSS}
 </head><body><main>
-<h1>DeebsData Week {week} defense rankings</h1>
+<h1>DeebsData Week {week} Defensive Rankings</h1>
 <p>Projected D/ST points, based upon Defensive trends, Offensive efficuency, Weather, and Vegas point projections. Updated {now:%A, %B} {now.day}, {now.year}.
 "Opp. pts" is how many points the betting line expects the opponent to score.</p>
 <label><input type="checkbox" id="hide">Hide taken defenses</label>
